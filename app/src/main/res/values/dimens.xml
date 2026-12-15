@@ -1,0 +1,12 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="mando_screen_padding">18dp</dimen>
+    <dimen name="mando_card_radius">18dp</dimen>
+    <dimen name="mando_button_radius">14dp</dimen>
+    <dimen name="mando_input_radius">14dp</dimen>
+    <dimen name="mando_avatar_size">48dp</dimen>
+    <dimen name="mando_bottom_nav_height">64dp</dimen>
+    <dimen name="mando_section_spacing">24dp</dimen>
+    <dimen name="mando_small_spacing">8dp</dimen>
+</resources>
