@@ -1,0 +1,16 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MANDO ONE</string>
+    <string name="app_tagline">ابقَ على اتصال</string>
+    <string name="nav_chats">الدردشات</string>
+    <string name="nav_calls">المكالمات</string>
+    <string name="nav_friends">الأصدقاء</string>
+    <string name="nav_nearby">قريبون</string>
+    <string name="nav_profile">حسابي</string>
+    <string name="search_chats">ابحث عن محادثة...</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_unread">غير مقروءة</string>
+    <string name="filter_favorites">المفضلة</string>
+    <string name="welcome_message">مرحبًا بك في عالم التواصل</string>
+</resources>
