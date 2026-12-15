@@ -36,6 +36,7 @@ public class MainActivity extends Activity {
     }
 
     private void buildHome() {
+
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
@@ -50,10 +51,9 @@ public class MainActivity extends Activity {
         TextView logo = text("M", 25, BLUE, true);
         logo.setGravity(Gravity.CENTER);
         logo.setBackground(round(BLUE, 18));
-        logo.setTextColor(Color.WHITE);
 
         header.addView(logo,
-            new LinearLayout.LayoutParams(dp(48), dp(48)));
+                new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         LinearLayout titleBox = new LinearLayout(this);
         titleBox.setOrientation(LinearLayout.VERTICAL);
@@ -63,46 +63,47 @@ public class MainActivity extends Activity {
         titleBox.addView(text("ابقَ على اتصال", 12, MUTED, false));
 
         header.addView(titleBox,
-            new LinearLayout.LayoutParams(0, -2, 1));
+                new LinearLayout.LayoutParams(0, -2, 1));
 
         TextView addButton = text("＋", 29, WHITE, false);
+
         addButton.setOnClickListener(v -> {
 
-    EditText nameInput = new EditText(this);
-    nameInput.setSingleLine(true);
-    nameInput.setHint("اكتب اسم الشخص");
-    nameInput.setTextColor(WHITE);
-    nameInput.setHintTextColor(MUTED);
-    nameInput.setPadding(dp(16), dp(12), dp(16), dp(12));
+            EditText nameInput = new EditText(this);
+            nameInput.setSingleLine(true);
+            nameInput.setHint("اكتب اسم الشخص");
+            nameInput.setTextColor(WHITE);
+            nameInput.setHintTextColor(MUTED);
+            nameInput.setPadding(dp(16), dp(12), dp(16), dp(12));
 
-    new AlertDialog.Builder(this)
-        .setTitle("محادثة جديدة")
-        .setMessage("اكتب اسم الشخص لفتح المحادثة")
-        .setView(nameInput)
-        .setNegativeButton("إلغاء", null)
-        .setPositiveButton("فتح", (dialog, which) -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("محادثة جديدة")
+                    .setMessage("اكتب اسم الشخص لفتح المحادثة")
+                    .setView(nameInput)
+                    .setNegativeButton("إلغاء", null)
+                    .setPositiveButton("فتح", (dialog, which) -> {
 
-            String username = nameInput.getText()
-                    .toString().trim();
+                        String username = nameInput.getText()
+                                .toString().trim();
 
-            if (!username.isEmpty()) {
-                openChat(username);
-            }
+                        if (!username.isEmpty()) {
+                            openChat(username);
+                        }
 
-        })
-        .show();
-});
+                    })
+                    .show();
+        });
 
         header.addView(addButton);
-
         root.addView(header);
 
         TextView heading = text("الدردشات", 27, WHITE, true);
         heading.setGravity(Gravity.RIGHT);
 
         LinearLayout.LayoutParams hp =
-            new LinearLayout.LayoutParams(-1, -2);
+                new LinearLayout.LayoutParams(-1, -2);
         hp.topMargin = dp(28);
+
         root.addView(heading, hp);
 
         EditText search = new EditText(this);
@@ -115,8 +116,9 @@ public class MainActivity extends Activity {
         search.setBackground(round(CARD, 16));
 
         LinearLayout.LayoutParams sp =
-            new LinearLayout.LayoutParams(-1, dp(48));
+                new LinearLayout.LayoutParams(-1, dp(48));
         sp.topMargin = dp(17);
+
         root.addView(search, sp);
 
         LinearLayout filters = new LinearLayout(this);
@@ -136,35 +138,73 @@ public class MainActivity extends Activity {
         chats.setOrientation(LinearLayout.VERTICAL);
 
         addChat(chats, "أ", "أحمد محمد",
-            "إزيك؟ عامل إيه النهارده؟", "8:42 م", "2",
-            Color.rgb(46, 102, 177));
+                "إزيك؟ عامل إيه النهارده؟", "8:42 م", "2",
+                Color.rgb(46, 102, 177));
 
         addChat(chats, "م", "محمد",
-            "وصلت الصور، تسلم ❤️", "7:35 م", "",
-            Color.rgb(105, 76, 165));
+                "وصلت الصور، تسلم ❤️", "7:35 م", "",
+                Color.rgb(105, 76, 165));
 
         addChat(chats, "س", "سارة",
-            "تمام، نتكلم بعدين", "6:20 م", "1",
-            Color.rgb(177, 93, 125));
+                "تمام، نتكلم بعدين", "6:20 م", "1",
+                Color.rgb(177, 93, 125));
 
         addChat(chats, "ع", "مجموعة الأصدقاء",
-            "علي: هنخرج بكرة؟", "5:10 م", "5",
-            Color.rgb(46, 137, 116));
+                "علي: هنخرج بكرة؟", "5:10 م", "5",
+                Color.rgb(46, 137, 116));
 
         addChat(chats, "M", "MANDO ONE",
-            "مرحبًا بك في عالم التواصل", "أمس", "",
-            BLUE);
+                "مرحبًا بك في عالم التواصل", "أمس", "",
+                BLUE);
 
         scroll.addView(chats);
 
+        search.addTextChangedListener(new android.text.TextWatcher() {
+
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
+
+                String query = s.toString().trim().toLowerCase();
+
+                for (int i = 0; i < chats.getChildCount(); i++) {
+
+                    LinearLayout item =
+                            (LinearLayout) chats.getChildAt(i);
+
+                    LinearLayout details =
+                            (LinearLayout) item.getChildAt(1);
+
+                    TextView nameView =
+                            (TextView) details.getChildAt(0);
+
+                    String name = nameView.getText()
+                            .toString().toLowerCase();
+
+                    item.setVisibility(
+                            name.contains(query) ? View.VISIBLE : View.GONE
+                    );
+                }
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+            }
+        });
+
         root.addView(scroll,
-            new LinearLayout.LayoutParams(0, 0, 1));
+                new LinearLayout.LayoutParams(0, 0, 1));
 
         View divider = new View(this);
         divider.setBackgroundColor(CARD);
 
         root.addView(divider,
-            new LinearLayout.LayoutParams(-1, dp(1)));
+                new LinearLayout.LayoutParams(-1, dp(1)));
 
         LinearLayout nav = new LinearLayout(this);
         nav.setGravity(Gravity.CENTER);
@@ -196,7 +236,7 @@ public class MainActivity extends Activity {
         avatar.setBackground(round(avatarColor, 50));
 
         row.addView(avatar,
-            new LinearLayout.LayoutParams(dp(49), dp(49)));
+                new LinearLayout.LayoutParams(dp(49), dp(49)));
 
         LinearLayout details = new LinearLayout(this);
         details.setOrientation(LinearLayout.VERTICAL);
@@ -209,7 +249,7 @@ public class MainActivity extends Activity {
         details.addView(msg);
 
         row.addView(details,
-            new LinearLayout.LayoutParams(0, -2, 1));
+                new LinearLayout.LayoutParams(0, -2, 1));
 
         LinearLayout info = new LinearLayout(this);
         info.setGravity(Gravity.CENTER);
@@ -218,18 +258,19 @@ public class MainActivity extends Activity {
         info.addView(text(time, 10, MUTED, false));
 
         if (!unread.isEmpty()) {
+
             TextView count = text(unread, 10, WHITE, true);
             count.setGravity(Gravity.CENTER);
             count.setBackground(round(BLUE, 30));
 
             LinearLayout.LayoutParams cp =
-                new LinearLayout.LayoutParams(dp(21), dp(21));
+                    new LinearLayout.LayoutParams(dp(21), dp(21));
             cp.topMargin = dp(5);
+
             info.addView(count, cp);
         }
 
         row.addView(info);
-
         parent.addView(row);
     }
 
@@ -240,16 +281,18 @@ public class MainActivity extends Activity {
     }
 
     private TextView chip(String value, boolean selected) {
+
         TextView v = text(value, 12,
-            selected ? WHITE : MUTED, selected);
+                selected ? WHITE : MUTED, selected);
 
         v.setGravity(Gravity.CENTER);
         v.setPadding(dp(15), dp(9), dp(15), dp(9));
         v.setBackground(round(selected ? BLUE : CARD, 30));
 
         LinearLayout.LayoutParams p =
-            new LinearLayout.LayoutParams(-2, -2);
+                new LinearLayout.LayoutParams(-2, -2);
         p.leftMargin = dp(7);
+
         v.setLayoutParams(p);
 
         return v;
@@ -263,18 +306,18 @@ public class MainActivity extends Activity {
         item.setGravity(Gravity.CENTER);
 
         TextView symbol = text(icon, 22,
-            selected ? BLUE : MUTED, true);
+                selected ? BLUE : MUTED, true);
         symbol.setGravity(Gravity.CENTER);
 
         TextView caption = text(label, 10,
-            selected ? BLUE : MUTED, selected);
+                selected ? BLUE : MUTED, selected);
         caption.setGravity(Gravity.CENTER);
 
         item.addView(symbol);
         item.addView(caption);
 
         parent.addView(item,
-            new LinearLayout.LayoutParams(0, -2, 1));
+                new LinearLayout.LayoutParams(0, -2, 1));
     }
 
     private TextView text(String value, int size,
@@ -287,20 +330,22 @@ public class MainActivity extends Activity {
         t.setGravity(Gravity.CENTER_VERTICAL);
 
         t.setTypeface(Typeface.DEFAULT,
-            bold ? Typeface.BOLD : Typeface.NORMAL);
+                bold ? Typeface.BOLD : Typeface.NORMAL);
 
         return t;
     }
 
     private GradientDrawable round(int color, int radius) {
+
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);
         d.setCornerRadius(dp(radius));
+
         return d;
     }
 
     private int dp(float value) {
         return (int) (value *
-            getResources().getDisplayMetrics().density + 0.5f);
+                getResources().getDisplayMetrics().density + 0.5f);
     }
 }
