@@ -2,6 +2,7 @@
 package com.mando.one;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -49,7 +50,9 @@ public class MainActivity extends Activity {
         logo.setGravity(Gravity.CENTER);
         logo.setBackground(round(BLUE, 18));
         logo.setTextColor(Color.WHITE);
-        header.addView(logo, new LinearLayout.LayoutParams(dp(48), dp(48)));
+
+        header.addView(logo,
+            new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         LinearLayout titleBox = new LinearLayout(this);
         titleBox.setOrientation(LinearLayout.VERTICAL);
@@ -61,12 +64,17 @@ public class MainActivity extends Activity {
         header.addView(titleBox,
             new LinearLayout.LayoutParams(0, -2, 1));
 
-        header.addView(text("＋", 29, WHITE, false));
+        TextView addButton = text("＋", 29, WHITE, false);
+        addButton.setOnClickListener(v ->
+            openChat("محادثة جديدة"));
+
+        header.addView(addButton);
 
         root.addView(header);
 
         TextView heading = text("الدردشات", 27, WHITE, true);
         heading.setGravity(Gravity.RIGHT);
+
         LinearLayout.LayoutParams hp =
             new LinearLayout.LayoutParams(-1, -2);
         hp.topMargin = dp(28);
@@ -129,6 +137,7 @@ public class MainActivity extends Activity {
 
         View divider = new View(this);
         divider.setBackgroundColor(CARD);
+
         root.addView(divider,
             new LinearLayout.LayoutParams(-1, dp(1)));
 
@@ -152,6 +161,10 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(0, dp(13), 0, dp(13));
+        row.setClickable(true);
+        row.setFocusable(true);
+
+        row.setOnClickListener(v -> openChat(name));
 
         TextView avatar = text(letter, 22, WHITE, true);
         avatar.setGravity(Gravity.CENTER);
@@ -195,9 +208,16 @@ public class MainActivity extends Activity {
         parent.addView(row);
     }
 
+    private void openChat(String username) {
+        Intent intent = new Intent(this, ChatActivity.class);
+        intent.putExtra("username", username);
+        startActivity(intent);
+    }
+
     private TextView chip(String value, boolean selected) {
         TextView v = text(value, 12,
             selected ? WHITE : MUTED, selected);
+
         v.setGravity(Gravity.CENTER);
         v.setPadding(dp(15), dp(9), dp(15), dp(9));
         v.setBackground(round(selected ? BLUE : CARD, 30));
@@ -240,8 +260,10 @@ public class MainActivity extends Activity {
         t.setTextSize(size);
         t.setTextColor(color);
         t.setGravity(Gravity.CENTER_VERTICAL);
+
         t.setTypeface(Typeface.DEFAULT,
             bold ? Typeface.BOLD : Typeface.NORMAL);
+
         return t;
     }
 
