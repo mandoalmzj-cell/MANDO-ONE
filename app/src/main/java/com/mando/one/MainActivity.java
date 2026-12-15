@@ -4,6 +4,7 @@ package com.mando.one;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -14,6 +15,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.EditText;
+
+import org.json.JSONArray;
 
 public class MainActivity extends Activity {
 
@@ -87,6 +90,8 @@ public class MainActivity extends Activity {
                                 .toString().trim();
 
                         if (!username.isEmpty()) {
+                            saveConversation(username);
+                            buildHome();
                             openChat(username);
                         }
 
@@ -132,7 +137,6 @@ public class MainActivity extends Activity {
         root.addView(filters);
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(false);
 
         LinearLayout chats = new LinearLayout(this);
         chats.setOrientation(LinearLayout.VERTICAL);
@@ -156,6 +160,21 @@ public class MainActivity extends Activity {
         addChat(chats, "M", "MANDO ONE",
                 "مرحبًا بك في عالم التواصل", "أمس", "",
                 BLUE);
+
+        JSONArray savedNames = loadSavedConversations();
+
+        for (int i = 0; i < savedNames.length(); i++) {
+
+            String name = savedNames.optString(i, "").trim();
+
+            if (!name.isEmpty() && !isDefaultChat(name)) {
+
+                String letter = name.substring(0, 1);
+
+                addChat(chats, letter, name,
+                        "ابدأ محادثتك الآن", "", "", BLUE);
+            }
+        }
 
         scroll.addView(chats);
 
@@ -219,6 +238,57 @@ public class MainActivity extends Activity {
         root.addView(nav);
     }
 
+    private void saveConversation(String username) {
+
+        SharedPreferences prefs =
+                getSharedPreferences("mando_one_chats", MODE_PRIVATE);
+
+        JSONArray names;
+
+        try {
+            names = new JSONArray(
+                    prefs.getString("conversation_names", "[]")
+            );
+        } catch (Exception e) {
+            names = new JSONArray();
+        }
+
+        for (int i = 0; i < names.length(); i++) {
+            if (username.equalsIgnoreCase(names.optString(i))) {
+                return;
+            }
+        }
+
+        names.put(username);
+
+        prefs.edit()
+                .putString("conversation_names", names.toString())
+                .apply();
+    }
+
+    private JSONArray loadSavedConversations() {
+
+        SharedPreferences prefs =
+                getSharedPreferences("mando_one_chats", MODE_PRIVATE);
+
+        try {
+            return new JSONArray(
+                    prefs.getString("conversation_names", "[]")
+            );
+        } catch (Exception e) {
+            return new JSONArray();
+        }
+    }
+
+    private boolean isDefaultChat(String name) {
+
+        return name.equals("أحمد محمد")
+                || name.equals("محمد")
+                || name.equals("سارة")
+                || name.equals("مجموعة الأصدقاء")
+                || name.equals("MANDO ONE");
+    }
+
     private void addChat(LinearLayout parent,
             String letter, String name, String message,
             String time, String unread, int avatarColor) {
@@ -275,6 +345,7 @@ public class MainActivity extends Activity {
     }
 
     private void openChat(String username) {
+
         Intent intent = new Intent(this, ChatActivity.class);
         intent.putExtra("username", username);
         startActivity(intent);
