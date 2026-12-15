@@ -2,6 +2,7 @@
 package com.mando.one;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.graphics.Color;
@@ -65,8 +66,32 @@ public class MainActivity extends Activity {
             new LinearLayout.LayoutParams(0, -2, 1));
 
         TextView addButton = text("＋", 29, WHITE, false);
-        addButton.setOnClickListener(v ->
-            openChat("محادثة جديدة"));
+        addButton.setOnClickListener(v -> {
+
+    EditText nameInput = new EditText(this);
+    nameInput.setSingleLine(true);
+    nameInput.setHint("اكتب اسم الشخص");
+    nameInput.setTextColor(WHITE);
+    nameInput.setHintTextColor(MUTED);
+    nameInput.setPadding(dp(16), dp(12), dp(16), dp(12));
+
+    new AlertDialog.Builder(this)
+        .setTitle("محادثة جديدة")
+        .setMessage("اكتب اسم الشخص لفتح المحادثة")
+        .setView(nameInput)
+        .setNegativeButton("إلغاء", null)
+        .setPositiveButton("فتح", (dialog, which) -> {
+
+            String username = nameInput.getText()
+                    .toString().trim();
+
+            if (!username.isEmpty()) {
+                openChat(username);
+            }
+
+        })
+        .show();
+});
 
         header.addView(addButton);
 
