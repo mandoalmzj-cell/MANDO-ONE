@@ -1,1 +1,14 @@
 
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mando_background">#091022</color>
+    <color name="mando_surface">#121D35</color>
+    <color name="mando_primary">#4077FF</color>
+    <color name="mando_primary_dark">#244DB8</color>
+    <color name="mando_text">#F4F7FF</color>
+    <color name="mando_muted">#97A5BE</color>
+    <color name="mando_divider">#263451</color>
+    <color name="mando_online">#35C98A</color>
+    <color name="mando_danger">#F05B68</color>
+</resources>
