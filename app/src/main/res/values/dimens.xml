@@ -1,5 +1,4 @@
 
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="mando_screen_padding">18dp</dimen>
     <dimen name="mando_card_radius">18dp</dimen>
